@@ -97,17 +97,18 @@
       <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="44" height="44" loading="lazy">Python</li>
       <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt="" width="44" height="44" loading="lazy">PyTorch</li>
       <li><span class="tile">LG</span>LangGraph</li>
+      <li><span class="tile">LC</span>LangChain</li>
       <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" width="44" height="44" loading="lazy">FastAPI</li>
       <li><span class="tile tile-red">Q</span>Qdrant</li>
       <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" width="44" height="44" loading="lazy">PostgreSQL + pgvector</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mongodb/mongodb-original.svg" alt="" width="44" height="44" loading="lazy">MongoDB</li>
       <li><span class="tile tile-yellow">🤗</span>Hugging Face</li>
       <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="" width="44" height="44" loading="lazy">NumPy</li>
       <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/opencv/opencv-original.svg" alt="" width="44" height="44" loading="lazy">OpenCV</li>
+      <li><span class="tile">OCR</span>PaddleOCR</li>
       <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="" width="44" height="44" loading="lazy">TypeScript</li>
       <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="44" height="44" loading="lazy">React</li>
       <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" width="44" height="44" loading="lazy">Docker</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="44" height="44" loading="lazy">Java</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="" width="44" height="44" loading="lazy">C++</li>
     </ul>
   </section>
 
@@ -125,7 +126,7 @@
       </li>
 
       <li class="tl-item reveal">
-        <div class="tl-when"><p class="date">Mar 2026 — now</p><span class="badge">research</span></div>
+        <div class="tl-when"><p class="date">Aug 2026 — now</p><span class="badge">research</span></div>
         <article class="card">
           <header class="card-head"><span class="mono-logo" aria-hidden="true">UL</span>
             <div><h3>Undergraduate Researcher · AI Agents for UI2Code</h3>
@@ -134,7 +135,20 @@
             <li>Investigating UI-to-code generation (HTML/CSS/JavaScript) with multi-step AI agents, extending a published benchmark and codebase.</li>
             <li>Designing and running experiments on the agent's refinement loop (drafting, visual feedback, polishing) and on when it should stop.</li>
           </ul>
-          <ul class="tags"><li>AI agents</li><li>UI2Code</li><li>evaluation</li></ul>
+          <ul class="tags"><li>AI agents</li><li>UI2Code</li><li>LangGraph</li><li>CLIP score</li></ul>
+        </article>
+      </li>
+
+      <li class="tl-item reveal">
+        <div class="tl-when"><p class="date">Dec 2025 — Mar 2026</p><span class="badge">exchange</span></div>
+        <article class="card">
+          <header class="card-head"><span class="mono-logo" aria-hidden="true">FIT</span>
+            <div><h3>Full-stack Developer · Student Exchange</h3>
+            <p class="org">Fukuoka Institute of Technology (FIT) &amp; PTIT · collaborative energy simulation · Hanoi</p></div></header>
+          <ul class="bullets">
+            <li>Developed a <b>Text2SQL chatbot</b> that recommends energy-saving behaviour from household energy statistics, using PostgreSQL/TimescaleDB and FastAPI.</li>
+          </ul>
+          <ul class="tags"><li>Text2SQL</li><li>TimescaleDB</li><li>FastAPI</li></ul>
         </article>
       </li>
 
@@ -145,21 +159,20 @@
             <div><h3>AI Engineer</h3>
             <p class="org">Research Institute of Posts and Telecommunications · Hanoi</p></div></header>
           <ul class="bullets">
-            <li>Architected and built MASS Chatbot v2, the enterprise multi-agent chatbot and retrieval platform: a DAG pipeline on FastAPI, LangGraph and Qdrant with parallel nodes, automatic fallbacks and real-time SSE streaming across <b>110+ production bots</b>.</li>
-            <li>Showed that the documentation-search logic tripled retrieval latency, and fixed it: <b>15.96 ms → 6.86 ms</b> on average.</li>
-            <li>Distilled conversational agent policies from cloud LLMs into a local open-weights model with full fine-tuning on <b>110k+ chat messages</b>, replacing about $1k a month of API calls with rented hardware.</li>
-            <li>Designed the Qdrant and message services for the internal chatbot system; keyword queries went from <b>95 ms → 5 ms</b> with maintained term statistics.</li>
+            <li>Architected and built the enterprise <b>multi-agent chatbot and retrieval platform</b> on FastAPI, LangGraph and Qdrant: a directed acyclic graph (DAG) pipeline with parallel execution nodes, powering <b>110+ production bots</b>.</li>
+            <li>Diagnosed slow search logic and set up automated per-node timeouts, cutting that node's average latency by <b>about 9 s</b>.</li>
+            <li>Distilled conversational agent policies from cloud LLMs into a local open-weights model via full fine-tuning on <b>110k+ chat messages</b>, keeping data on-premise and cutting cloud LLM API costs.</li>
           </ul>
-          <ul class="tags"><li>LangGraph</li><li>FastAPI</li><li>Qdrant</li><li>SSE</li><li>fine-tuning</li></ul>
+          <ul class="tags"><li>LangGraph</li><li>FastAPI</li><li>Qdrant</li><li>DAG</li><li>fine-tuning</li></ul>
         </article>
       </li>
 
       <li class="tl-item reveal">
-        <div class="tl-when"><p class="date">→ May 2027</p><span class="badge">education</span></div>
+        <div class="tl-when"><p class="date">→ Apr 2029</p><span class="badge">education</span></div>
         <article class="card">
           <header class="card-head"><span class="mono-logo" aria-hidden="true">PT</span>
             <div><h3>B.S. Information Technology</h3>
-            <p class="org">Posts and Telecommunications Institute of Technology (PTIT) · Hanoi · expected May 2027</p></div></header>
+            <p class="org">Posts and Telecommunications Institute of Technology (PTIT) · Hanoi · expected Apr 2029</p></div></header>
           <ul class="bullets"><li>Majors: AI, data science, machine learning and deep learning. Minors: software engineering, maths.</li></ul>
           <ul class="tags"><li>AI</li><li>ML / DL</li><li>SWE</li></ul>
         </article>
@@ -188,21 +201,22 @@
             <p class="term-bar"><i></i><i></i><i></i> real_benchmark.py</p>
 <pre>$ python real_benchmark.py 120000
 120,000 AG News docs x 384 dims (MiniLM)
-exact, NumPy:  8.62 ms/query
-engine                  ef  recall@10  ms
-ours M=16 efC=100       16      0.917  0.20
-ours M=16 efC=100       32      0.960  0.31
-<b>ours M=16 efC=100       64      0.982  0.52</b>
-ours M=16 efC=100      128      0.994  0.94
-<span class="ok">→ 16.6x faster than exact search</span></pre>
+build 22 s on one core (pure NumPy: 98 s)
+exact search: 8.54 ms/query
+ ef  recall@10     ms  speedup
+ 16      0.913   0.06     140x
+ 32      0.959   0.10      85x
+<b> 64      0.982   0.15      57x</b>
+128      0.994   0.27      32x
+<span class="ok">→ 57x faster than exact search</span></pre>
           </div>
           <div class="slide-text">
             <p class="slide-num">01 / 06 · <span>from scratch</span></p>
             <h3>Vector Search Engine</h3>
             <p class="tagline">Search by meaning, with every index written by hand.</p>
-            <p>Exact search and an HNSW index in NumPy, no FAISS or hnswlib: per-layer graph, the paper's diversity-based neighbor selection, beam search, pickle-free persistence. Recall lands within 0.004 of hnswlib at identical settings.</p>
-            <p><b>0.98 recall@10 at 0.52 ms</b> on 120k real sentence embeddings, 16.6× faster than single-thread exact search. Against a pure-Python HNSW on the same eval: 0.91 vs 0.62 recall@10, ~34× faster.</p>
-            <p class="stack-line">python · numpy · sentence-transformers</p>
+            <p>Exact search and an HNSW index on flat arrays, no FAISS or hnswlib: Numba-compiled loops (a 120k-vector build went from 98 s to 22 s) and a lock-free parallel build. Recall matches hnswlib and FAISS within 0.009, with queries 6–12% faster than hnswlib.</p>
+            <p><b>0.982 recall@10 at 0.15 ms/query</b> on 120k AG News embeddings, 57× faster than exact search. Graph repair on delete (7–19× faster than rebuilding), a cost-based query planner for filtered search (recall ≥ 0.99) and int8 vectors (4× less memory, ≤ 0.006 recall cost).</p>
+            <p class="stack-line">python · numpy · numba · sentence-transformers</p>
             <a class="gh" href="https://github.com/dangnguyenducanh/vector_search-from-scratch">github →</a>
           </div>
         </article>
@@ -294,25 +308,24 @@ Takeaway: …</pre>
 
         <article class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6" data-marker-name="Finance Bots">
           <div class="visual term" aria-hidden="true">
-            <p class="term-bar"><i></i><i></i><i></i> telegram · @sochitieu_btl_bot (example chat)</p>
-<pre>&gt; phở 45k
-📝 Chi 45.000 ₫ · Ăn uống · Tiền mặt
-   · 22/11/2026 · phở
-   [✅ Lưu]  [❌ Huỷ]  [✏️ Sửa]
-<span class="ok">✅ Đã lưu: Chi 45.000 ₫ · Ăn uống …</span>
-⚠️ Ngân sách "Ăn uống" đã dùng 82% (…)
+            <p class="term-bar"><i></i><i></i><i></i> eval results</p>
+<pre>skill routing · 55 questions    hit@1
+keywords only                   94.5%
+bge-m3 embeddings only          72.7%
+<b>both, fused with RRF            98.2%</b>
 
-&gt; [ảnh hoá đơn]
-🧾 Đang đọc hoá đơn…
-<b>🧾 8 dòng hàng · cộng lại khớp tổng tiền</b></pre>
+receipts · 30-receipt holdout
+                  OCR + regex   ours
+KIE F1, all fields      52.4%  78.9%
+total-amount F1         20.0%  <span class="ok">85.2%</span></pre>
           </div>
           <div class="slide-text">
-            <p class="slide-num">06 / 06 · <span>chat bots</span></p>
+            <p class="slide-num">06 / 06 · <span>multi-agent</span></p>
             <h3>Zalo + Telegram Finance App</h3>
-            <p class="tagline">Text the bot "phở 45k" and it lands in your budget.</p>
-            <p>A personal finance web app with Telegram and Zalo bots: send a line like <i>phở 45k</i> or a receipt photo, confirm the draft, and it becomes a transaction. Wallets, categories, monthly budgets with alerts and stats, in Vietnamese and English.</p>
-            <p>A rule-based parser reads amounts, dates and wallets with no LLM; receipts go through PaddleOCR + KIE. Built solo in 29 reviewed PRs: <b>366 automated tests</b> (Vitest + Playwright) and 33 bugs found and fixed. Live on Vercel.</p>
-            <p class="stack-line">react · typescript · express · mongodb · bot webhooks</p>
+            <p class="tagline">Text "phở 45k" to log it, or ask where your money went.</p>
+            <p>A multi-agent AI chatbot in LangGraph, deployed as Telegram and Zalo bots, that helps users plan spending and answers their financial questions, on top of a web app with wallets, budgets and stats.</p>
+            <p>Skill and tool calls are routed by fusing keyword matching and bge-m3 embeddings with Reciprocal Rank Fusion: <b>hit@1 98.2%</b> on 55 eval questions, up from 94.5% (keywords) and 72.7% (embeddings). A receipt pipeline (OpenCV, PaddleOCR, spatial KIE) lifts KIE F1 <b>52.4% → 78.9%</b> and total-amount F1 20.0% → 85.2% over raw OCR + regex.</p>
+            <p class="stack-line">react · node.js · langgraph · paddleocr · mongodb</p>
             <p><a class="gh" href="https://github.com/dangnguyenducanh/Zalo-Tele-intergrated-financial-apps">github →</a>&ensp;·&ensp;<a class="gh" href="https://sochitieu-btl.vercel.app">live app →</a></p>
           </div>
         </article>

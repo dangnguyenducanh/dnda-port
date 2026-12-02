@@ -27,28 +27,33 @@ KB = [
     ("work", "work job current role company employer ript research institute posts telecommunications what do you do engineer",
      "Since March 2025 he's an AI Engineer at the Research Institute of Posts and Telecommunications (RIPT) in Hanoi, "
      "building the multi-agent chatbot and retrieval platform behind 110+ production bots."),
-    ("mass-chatbot", "mass chatbot platform multi agent multiagent dag pipeline langgraph qdrant fastapi sse streaming production bots",
-     "MASS Chatbot v2 is the enterprise multi-agent chatbot and retrieval platform he architected: a DAG pipeline on FastAPI, "
-     "LangGraph and Qdrant with parallel nodes, automatic fallbacks and real-time SSE streaming across 110+ production bots."),
-    ("latency", "latency performance speed optimize optimization fast slow milliseconds ms retrieval keyword query",
-     "Two latency wins at RIPT: he showed the documentation-search logic tripled retrieval latency and fixed it (15.96 ms → 6.86 ms on average), "
-     "and redesigned the Qdrant/message services so keyword queries went from 95 ms → 5 ms with maintained term statistics."),
-    ("distillation", "distillation distill fine tuning finetune finetuning open weights local model cost api llm cloud policy",
-     "He distilled conversational agent policies from cloud LLMs into a local open-weights model with full fine-tuning on 110k+ chat messages, "
-     "replacing about $1k a month of API calls with rented hardware."),
-    ("research", "research researcher university luxembourg ui2code ui code html css javascript agents advisor van hoang le benchmark",
-     "Since March 2026 he's an undergraduate researcher with the University of Luxembourg (advised by PostDoc Van-Hoang Le), "
-     "studying multi-step AI agents that turn UI designs into HTML/CSS/JavaScript: the refinement loop (drafting, visual feedback, polishing) and when to stop."),
+    ("chatbot-platform", "chatbot platform multi agent multiagent dag directed acyclic graph pipeline parallel nodes langgraph qdrant fastapi production bots",
+     "At RIPT he architected and built the enterprise multi-agent chatbot and retrieval platform on FastAPI, LangGraph and Qdrant: "
+     "a directed acyclic graph (DAG) pipeline with parallel execution nodes, powering 110+ production bots."),
+    ("latency", "latency performance speed optimize optimization fast slow timeout timeouts seconds retrieval search node",
+     "At RIPT he diagnosed slow search logic and set up automated per-node timeouts, cutting that node's average latency by about 9 seconds."),
+    ("distillation", "distillation distill fine tuning finetune finetuning open weights local model cost api llm cloud policy on premise",
+     "He distilled conversational agent policies from cloud LLMs into a local open-weights model via full fine-tuning on 110k+ chat messages, "
+     "keeping data on-premise and cutting cloud LLM API costs."),
+    ("research", "research researcher university luxembourg ui2code ui code html css javascript agents advisor van hoang le benchmark clip",
+     "Since August 2026 he's an undergraduate researcher (AI agents) with the University of Luxembourg, advised by Postdoc Van-Hoang Le. "
+     "He investigates UI-to-code generation (HTML/CSS/JavaScript) with multi-step AI agents, extending a published benchmark and codebase, "
+     "and experiments on the refinement loop (drafting, visual feedback, polishing) and stopping policies. Tools: Python, PyTorch, CLIP score, LangGraph."),
+    ("fit-exchange", "fukuoka fit japan exchange student program energy simulation collaborative full stack text2sql chatbot saving",
+     "From December 2025 to March 2026 he was a full-stack developer in a student exchange between the Fukuoka Institute of Technology (FIT) and PTIT, "
+     "on a collaborative energy simulation. He built a Text2SQL chatbot that recommends energy-saving behaviour from household energy statistics, "
+     "using PostgreSQL/TimescaleDB and FastAPI."),
     ("education", "education university degree study student school ptit graduate graduation major minor bachelor",
-     "He's finishing a B.S. in Information Technology at PTIT (Posts and Telecommunications Institute of Technology) in Hanoi, expected May 2027. "
-     "Majors: AI, data science, ML and DL; minors: software engineering and maths."),
+     "He's studying for a B.S. in Information Technology at PTIT (Posts and Telecommunications Institute of Technology) in Hanoi, "
+     "expected to graduate in April 2029. Majors: AI, data science, ML and DL; minors: software engineering and maths."),
     ("projects", "projects portfolio built build github pinned side work showcase",
      "Pinned projects: a vector search engine with HNSW written from scratch, Energy Copilot (a Text2SQL agent), autoresearch with human gates, "
      "a YouTube summarizer on Qwen3-0.6B, The Healthy Lab (a full-stack restaurant site), and a personal finance app with Zalo and Telegram bots. "
      "Ask about any of them!"),
-    ("vector-search", "vector search engine hnsw embeddings ann nearest neighbor neighbour from scratch numpy faiss hnswlib recall",
-     "Vector Search Engine: exact search plus an HNSW index written from scratch in NumPy (no FAISS/hnswlib). Recall within 0.004 of hnswlib at identical settings, "
-     "0.98 recall@10 at 0.52 ms on 120k real sentence embeddings (16.6× faster than single-thread exact search)."),
+    ("vector-search", "vector search engine hnsw embeddings ann nearest neighbor neighbour from scratch numpy numba faiss hnswlib recall int8 delete filter",
+     "Vector Search Engine: exact search plus an HNSW index written from scratch (no FAISS/hnswlib), with Numba-compiled loops and a lock-free parallel build. "
+     "0.982 recall@10 at 0.15 ms/query on 120k AG News embeddings, 57× faster than exact search, and recall within 0.009 of hnswlib and FAISS. "
+     "It repairs the graph on delete (7–19× faster than rebuilding), plans filtered searches by cost (recall ≥ 0.99) and stores int8 vectors (4× less memory)."),
     ("energy-copilot", "energy copilot text2sql text sql agent electricity nilm smart meter household power timescaledb sqlglot",
      "Energy Copilot is an 11-node LangGraph Text2SQL agent for household electricity use, cost and savings. The LLM fills a query plan that code compiles "
      "to parameterized SQL behind a sqlglot guard (read-only, one home). Routing over 11 skills and 25 tools: skill hit@1 1.0, tool P/R 0.786/0.964."),
@@ -61,13 +66,14 @@ KB = [
     ("healthy-lab", "healthy lab restaurant website web nextjs next ordering order bowl booking table full stack supabase",
      "The Healthy Lab is a full-stack restaurant site for his Web Programming class: ordering, a live-priced bowl builder, table booking and staff dashboards, "
      "built with Next.js 16 + FastAPI on Vercel and Postgres on Supabase with row-level security."),
-    ("finance-bots", "finance money expense expenses spending budget wallet personal zalo telegram bot bots chat receipt mongodb express react",
-     "His personal finance app (Zalo-Tele-intergrated-financial-apps) has Telegram and Zalo bots: send \"phở 45k\" or a receipt photo, confirm the draft, "
-     "and it becomes a transaction, with wallets, categories, monthly budgets and stats in the web app. React + TypeScript, Express 5 and MongoDB Atlas on Vercel, "
-     "a rule-based text parser (no LLM) and PaddleOCR + KIE for receipts. Built solo in 29 reviewed PRs with 366 automated tests; live at sochitieu-btl.vercel.app since November 2026."),
-    ("stack", "skills stack tools languages technologies tech frameworks libraries python typescript java pytorch",
-     "Languages: Python, TypeScript, Java, C++, C#. Frameworks: PyTorch, OpenCV, LangGraph, LangChain, FastAPI, Streamlit. "
-     "Data and tools: PostgreSQL, pgvector, Qdrant, Hugging Face, Git, Pytest, Pydantic, tree-sitter."),
+    ("finance-bots", "finance money expense expenses spending budget wallet personal zalo telegram bot bots chat receipt mongodb langgraph rrf fusion routing assistant kie",
+     "His Zalo-Telegram finance app is a multi-agent AI chatbot in LangGraph, deployed as Telegram and Zalo bots, that helps users plan spending and answers "
+     "their financial questions. Skill and tool calls are routed by fusing keyword matching and bge-m3 embeddings with Reciprocal Rank Fusion: hit@1 98.2% "
+     "on 55 eval questions, vs 94.5% for keywords and 72.7% for embeddings alone. Its receipt pipeline (OpenCV, PaddleOCR, spatial KIE) raised KIE F1 from "
+     "52.4% to 78.9% and total-amount F1 from 20.0% to 85.2% over raw OCR + regex. Live at sochitieu-btl.vercel.app."),
+    ("stack", "skills stack tools languages technologies tech frameworks libraries python sql pytorch mongodb",
+     "Languages: Python, SQL. Frameworks and libraries: PyTorch, OpenCV, PaddleOCR, LangGraph, LangChain, FastAPI. "
+     "Databases and tools: PostgreSQL, pgvector, Qdrant, MongoDB, Git, GitHub, Hugging Face, Kaggle."),
     ("rag", "rag retrieval augmented generation search vector database pgvector qdrant bm25 hybrid",
      "Retrieval is his daily work: Qdrant-backed retrieval for 110+ production bots at RIPT, pgvector HNSW tool routing in Energy Copilot, "
      "and an HNSW index written from scratch."),
