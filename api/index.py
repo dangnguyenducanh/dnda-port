@@ -47,19 +47,21 @@ KB = [
      "He's studying for a B.S. in Information Technology at PTIT (Posts and Telecommunications Institute of Technology) in Hanoi, "
      "expected to graduate in April 2029. Majors: AI, data science, ML and DL; minors: software engineering and maths."),
     ("projects", "projects portfolio built build github pinned side work showcase",
-     "Pinned projects: a vector search engine with HNSW written from scratch, Energy Copilot (a Text2SQL agent), autoresearch with human gates, "
-     "a YouTube summarizer on Qwen3-0.6B, The Healthy Lab (a full-stack restaurant site), and a personal finance app with Zalo and Telegram bots. "
-     "Ask about any of them!"),
+     "Pinned projects: a vector search engine with HNSW written from scratch, Mars terrain segmentation on NASA's AI4MARS, bone age estimation "
+     "from hand X-rays, a YouTube summarizer on Qwen3-0.6B, The Healthy Lab (a full-stack restaurant site), and a personal finance app with Zalo "
+     "and Telegram bots. Ask about any of them!"),
     ("vector-search", "vector search engine hnsw embeddings ann nearest neighbor neighbour from scratch numpy numba faiss hnswlib recall int8 delete filter",
      "Vector Search Engine: exact search plus an HNSW index written from scratch (no FAISS/hnswlib), with Numba-compiled loops and a lock-free parallel build. "
      "0.982 recall@10 at 0.15 ms/query on 120k AG News embeddings, 57× faster than exact search, and recall within 0.009 of hnswlib and FAISS. "
      "It repairs the graph on delete (7–19× faster than rebuilding), plans filtered searches by cost (recall ≥ 0.99) and stores int8 vectors (4× less memory)."),
-    ("energy-copilot", "energy copilot text2sql text sql agent electricity nilm smart meter household power timescaledb sqlglot",
-     "Energy Copilot is an 11-node LangGraph Text2SQL agent for household electricity use, cost and savings. The LLM fills a query plan that code compiles "
-     "to parameterized SQL behind a sqlglot guard (read-only, one home). Routing over 11 skills and 25 tools: skill hit@1 1.0, tool P/R 0.786/0.964."),
-    ("autoresearch", "autoresearch karpathy autonomous research agent experiments training llm nanochat sigma noise rounds",
-     "autoresearch (a fork of karpathy/autoresearch) has an AI agent run LLM training experiments in three rounds at 1/4, 1/2 and full data, "
-     "with a human gate after each. A change is kept only if it beats 2σ of measured seed noise, and a sealed test shard checks for overfitting."),
+    ("mars-terrain", "mars rover terrain segmentation nasa jpl ai4mars curiosity navcam deeplabv3 deeplab sand bedrock rock soil iou computer vision",
+     "Mars Terrain Segmentation: DeepLabV3+ (ResNet-50) labels every pixel of a Curiosity navcam image as soil, bedrock, sand or big rock, the terrain map "
+     "a rover needs to drive safely, on NASA JPL's AI4MARS. 0.825 mIoU on the strictest expert-labelled test set (all-soil baseline 0.128) and sand IoU 0.974; "
+     "big rock is only 0.04% of pixels, so false alarms hold its IoU to 0.40 even though 96.6% of it is found."),
+    ("bone-age", "bone age estimation hand x ray xray radiograph pediatric children growth rsna resnet medical imaging regression mae",
+     "Bone Age from Hand X-Rays: a ResNet-50 reads a child's left-hand X-ray plus the child's sex and predicts bone age in months, which pediatricians "
+     "compare with real age to spot growth disorders. On 1,262 held-out children from RSNA Pediatric Bone Age the error is 6.69 months MAE "
+     "(boys 6.55, girls 6.85), 79% lower than the per-sex baseline, with a bias of +0.6 months."),
     ("ytb", "youtube summarizer summary summarize video transcript whisper qwen captions notes",
      "The YouTube summarizer turns a link into structured notes (overview, key points, takeaway) with Qwen3-0.6B, using captions or local faster-whisper. "
      "He's fine-tuning it and measuring faithfulness on a golden set of 50 transcripts (in progress)."),
@@ -75,7 +77,7 @@ KB = [
      "Languages: Python, SQL. Frameworks and libraries: PyTorch, OpenCV, PaddleOCR, LangGraph, LangChain, FastAPI. "
      "Databases and tools: PostgreSQL, pgvector, Qdrant, MongoDB, Git, GitHub, Hugging Face, Kaggle."),
     ("rag", "rag retrieval augmented generation search vector database pgvector qdrant bm25 hybrid",
-     "Retrieval is his daily work: Qdrant-backed retrieval for 110+ production bots at RIPT, pgvector HNSW tool routing in Energy Copilot, "
+     "Retrieval is his daily work: Qdrant-backed retrieval for 110+ production bots at RIPT, keyword + bge-m3 routing fused with RRF in his finance app, "
      "and an HNSW index written from scratch."),
     ("spoken-languages", "speak spoken english vietnamese ielts language languages",
      "Vietnamese (native) and English (IELTS 6.0)."),

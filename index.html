@@ -221,50 +221,52 @@ exact search: 8.54 ms/query
           </div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6" data-marker-name="Energy Copilot">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6" data-marker-name="Mars Terrain">
           <div class="visual term" aria-hidden="true">
-            <p class="term-bar"><i></i><i></i><i></i> example run (illustrative)</p>
-<pre>&gt; "how much did the fridge cost last week?"
-route   skill: appliance_cost       bge-m3 · pgvector HNSW
-plan    {appliance: fridge, range: last_week,
-         metric: cost}             ← LLM fills the plan
-guard   sqlglot <span class="ok">✓</span>  read-only <span class="ok">✓</span>  one home <span class="ok">✓</span>
-sql     SELECT … WHERE home_id = $1
-          AND ts &gt;= $2 AND ts &lt; $3   ← compiled by code
-answer  every number traces to a query row</pre>
+            <p class="term-bar"><i></i><i></i><i></i> results · test_min3 (expert labels)</p>
+<pre>AI4MARS · Curiosity navcam · 1024×1024
+class         IoU   all-soil baseline
+soil        0.986   0.514
+bedrock     0.943   0
+sand        0.974   0
+big rock    0.395   0
+<b>mIoU        0.825   0.128</b>
+pixel acc   0.986   0.514
+
+<span class="ok">→ sand IoU 0.97 on the strictest labels</span></pre>
           </div>
           <div class="slide-text">
-            <p class="slide-num">02 / 06 · <span>agents</span></p>
-            <h3>Energy Copilot (Text2SQL agent)</h3>
-            <p class="tagline">Ask about your home's electricity in plain language.</p>
-            <p>An 11-node LangGraph agent answering questions on household electricity use, cost and savings over smart-meter and NILM time series. The LLM fills a query plan, and code compiles it to parameterized SQL.</p>
-            <p>Every query passes a sqlglot guard, runs read-only and scoped to one home, and every number in an answer traces to a query result. Routes across <b>11 skills and 25 tools</b>: skill hit@1 <b>1.0</b>, tool precision/recall <b>0.786 / 0.964</b> on a 28-case end-to-end set.</p>
-            <p class="stack-line">python · fastapi · timescaledb · pgvector · langgraph</p>
-            <a class="gh" href="https://github.com/dangnguyenducanh/environmental-text2sql-">github →</a>
+            <p class="slide-num">02 / 06 · <span>segmentation</span></p>
+            <h3>Mars Terrain Segmentation</h3>
+            <p class="tagline">Soil, bedrock, sand or big rock, for every pixel a rover sees.</p>
+            <p>DeepLabV3+ labels every pixel of a Curiosity navcam image as soil, bedrock, sand or big rock: the terrain map a rover needs to plan a safe drive. Sand matters most, because soft sand trapped Spirit. Data: NASA JPL's AI4MARS.</p>
+            <p><b>0.825 mIoU</b> on the strictest expert-labelled test set (all-soil baseline: 0.128) and <b>sand IoU 0.974</b>, scored at full 1024×1024 after 20 epochs on 16k images. Big rock is only 0.04% of pixels: the model finds 96.6% of it, but false alarms hold its IoU to 0.40.</p>
+            <p class="stack-line">pytorch · deeplabv3+ · gradio · docker</p>
+            <a class="gh" href="https://github.com/dangnguyenducanh/mars-terrain-segmentation">github →</a>
           </div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6" data-marker-name="autoresearch">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6" data-marker-name="Bone Age">
           <div class="visual term" aria-hidden="true">
-            <p class="term-bar"><i></i><i></i><i></i> research-program.md</p>
-<pre>round  data  compute  runs  purpose
-R0     1/4   1×       4     baseline + σ₀ (noise band)
-R1     1/4   1×       ~25   wide screening, one axis each
-R2     1/2   2×       ~12   does it hold on more data?
-R3     full  4×       ~5    final config, test shard
+            <p class="term-bar"><i></i><i></i><i></i> results · 1,262 held-out children</p>
+<pre>RSNA Pediatric Bone Age · MAE (months)
+model                all   boys  girls
+train mean         33.68  35.81  31.17
+mean per sex       32.34  33.51  30.97
+<b>ResNet-50 + sex     6.69   6.55   6.85</b>
+RSNA 2017 winner*   4.2
 
-keep a change only if Δval_bpb &gt; 2σ   <span class="ok">✓</span>
-budget = one pass over the round's data, no clock
-<b>headline: test_bpb − val_bpb</b></pre>
+* different test set
+<span class="ok">→ 79% less error than per-sex baseline</span></pre>
           </div>
           <div class="slide-text">
-            <p class="slide-num">03 / 06 · <span>research</span></p>
-            <h3>autoresearch, with human gates</h3>
-            <p class="tagline">An AI agent runs LLM training experiments; a human reviews each round.</p>
-            <p>A fork of karpathy/autoresearch that replaces the overnight keep-if-lower loop with a three-round protocol at 1/4, 1/2 and full data, pausing for review after each round.</p>
-            <p>A change is kept only if it clears <b>2σ of measured seed noise</b>. Runs stop on tokens instead of wall clock, so results reproduce on any GPU, and a sealed test shard measures how much the validation set was overfit.</p>
-            <p class="stack-line">python · pytorch · uv · nanochat</p>
-            <a class="gh" href="https://github.com/dangnguyenducanh/autoresearch_dnda">github →</a>
+            <p class="slide-num">03 / 06 · <span>medical imaging</span></p>
+            <h3>Bone Age from Hand <span style="white-space: nowrap">X-Rays</span></h3>
+            <p class="tagline">A child's hand X-ray in, bone age in months out.</p>
+            <p>A ResNet-50 reads a child's left-hand X-ray, plus the child's sex, and predicts bone age in months. Pediatricians compare bone age with real age to spot growth disorders. Data: RSNA Pediatric Bone Age.</p>
+            <p><b>6.69 months MAE</b> on 1,262 held-out children (boys 6.55, girls 6.85), 79% lower than the per-sex baseline, with a bias of +0.6 months. Error is highest under 2 years (9.1 months) and lowest from 10 years up (5.5–5.8).</p>
+            <p class="stack-line">pytorch · resnet-50 · docker</p>
+            <a class="gh" href="https://github.com/dangnguyenducanh/bone-age-estimation">github →</a>
           </div>
         </article>
 

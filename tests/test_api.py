@@ -34,7 +34,9 @@ def test_health_creates_schema():
 @pytest.mark.parametrize("q, topic", [
     ("tell me about your vector search engine with HNSW", "vector-search"),
     ("how can I contact you?", "contact"),
-    ("what's the Text2SQL energy project?", "energy-copilot"),
+    ("what's the Text2SQL energy project?", "fit-exchange"),
+    ("tell me about the mars rover terrain segmentation", "mars-terrain"),
+    ("how accurate is your bone age model?", "bone-age"),
     ("which university do you study at", "education"),
     ("what languages do you speak", "spoken-languages"),
     ("hello!", "greeting"),
